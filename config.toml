@@ -1,0 +1,10 @@
+# Services to watch. Takes the same unit names you'd pass to `systemctl is-active`.
+# (On Debian/Ubuntu the SSH server unit is `ssh`, not `sshd`.)
+services = ["ssh", "cron"]
+
+# Address the /metrics endpoint binds to. 0.0.0.0 lets other hosts scrape it;
+# use 127.0.0.1 to keep it local-only.
+listen_addr = "0.0.0.0:9100"
+
+# Seconds between polls.
+poll_interval_secs = 10
